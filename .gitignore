@@ -1,0 +1,43 @@
+# Dependencies (client + server)
+node_modules/
+.pnp
+.pnp.js
+
+# Environment variables / secrets
+.env
+.env.*
+!.env.example
+
+# Client build output
+client/dist/
+client/build/
+client/.next/
+client/out/
+client/.vite/
+
+# Server build output and user uploads
+server/dist/
+server/build/
+server/uploads/
+
+# Logs
+logs/
+*.log
+
+# Cache, coverage, temp
+.cache/
+.eslintcache
+*.tsbuildinfo
+coverage/
+tmp/
+temp/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp

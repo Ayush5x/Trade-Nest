@@ -11,12 +11,10 @@ app.use(express.json());
 
 // Basic Routes
 
-// Home Route
 app.get("/", (req, res) => {
   res.send("Trade-Nest API is running!");
 });
 
-// Health Check
 app.get("/health", (req, res) => {
   res.status(200).json({
     success: true,
@@ -24,7 +22,6 @@ app.get("/health", (req, res) => {
   });
 });
 
-// Test Route
 app.get("/api/test", (req, res) => {
   res.status(200).json({
     success: true,
@@ -32,7 +29,6 @@ app.get("/api/test", (req, res) => {
   });
 });
 
-// POST Route
 app.post("/api/test", (req, res) => {
   const { name } = req.body;
 
@@ -43,7 +39,6 @@ app.post("/api/test", (req, res) => {
   });
 });
 
-// Server Start
 const PORT = process.env.PORT || 5000;
 
 app.listen(PORT, () => {
