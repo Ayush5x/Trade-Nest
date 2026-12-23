@@ -11,6 +11,15 @@ router.post('/',async (req,res) => {
     }
 });
 
+router.get('/', async (req, res) => {
+  try {
+    const profiles = await Profile.find();
+    res.status(200).json(profiles);
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+});
+
 router.put('/:id', async (req, res) => {
     try{
         const profile = await Profile.findByIdAndUpdate(req.params.id, req.body, {
