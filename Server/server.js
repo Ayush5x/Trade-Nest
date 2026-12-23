@@ -2,6 +2,7 @@
 const express = require("express");
 const cors = require("cors");
 require("dotenv").config();
+const connectDB= require("./src/db/db.js");
 
 const app = express();
 
@@ -10,6 +11,7 @@ app.use(cors());
 app.use(express.json());
 
 // Basic Routes
+connectDB()
 
 app.get("/", (req, res) => {
   res.send("Trade-Nest API is running!");
