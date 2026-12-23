@@ -1,20 +1,31 @@
-import { useState } from 'react'
-import heroImg from './assets/courses/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import MarketTicker from './Component/MarketTicker'
+import Navbar from './Component/Navbar'
+import Hero from './Component/Hero'
 import Courses from './Pages/Courses'
+import Research from './Pages/Research'
 
+function Home() {
+  return (
+    <main className="min-h-screen bg-white">
+      <Hero />
+      {/* Home page ke baaki sections */}
+    </main>
+  )
+}
 
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
-    <>
+    <BrowserRouter>
+      <MarketTicker />
+      <Navbar />
 
-      
-
-    </>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/courses" element={<Courses />} />
+        <Route path="/research" element={<Research/>}/>
+      </Routes>
+    </BrowserRouter>
   )
 }
 
