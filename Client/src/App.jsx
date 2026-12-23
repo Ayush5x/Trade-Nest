@@ -1,8 +1,9 @@
 import { useState } from 'react'
-import heroImg from './assets/hero.png'
+import heroImg from './assets/courses/hero.png'
 import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
 import './App.css'
+import Courses from './Pages/Courses'
 
 
 function App() {
@@ -10,10 +11,9 @@ function App() {
 
   return (
     <>
-    <h1 class="text-3xl font-bold underline">
-    Hello world!
-  </h1>
-  
+
+      
+
     </>
   )
 }
