@@ -1,21 +1,43 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
-
+import MarketTicker from "./component/MarketTicker";
+import Navbar from "./component/NavBar";
+import Hero from "./component/Hero";
 
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
     <>
-    <h1 class="text-3xl font-bold underline">
-    Hello world!
-  </h1>
-  
+      {/* Market Ticker */}
+      <MarketTicker/>
+
+      {/* Navigation Bar */}
+      <Navbar />
+
+      {/* Website Content */}
+      <main id="home" className="min-h-screen bg-white">
+        <Hero />
+
+        {/* Next sections will be added here */}
+        <section id="listings">
+          {/* Courses */}
+        </section>
+
+        <section id="research">
+          {/* Research */}
+        </section>
+
+        <section id="about">
+          {/* About */}
+        </section>
+
+        <section id="testimonials">
+          {/* Testimonials */}
+        </section>
+
+        <section id="contact">
+          {/* Contact */}
+        </section>
+      </main>
     </>
-  )
+  );
 }
 
-export default App
+export default App;

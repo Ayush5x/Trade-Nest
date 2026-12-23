@@ -1,1 +1,75 @@
+
+
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
 @import "tailwindcss";
+
+:root {
+  font-family: 'DM Sans', sans-serif;
+  color: #F5F5F5;
+  background: #080B15;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: #080B15;
+}
+
+h1, h2, h3, .font-serif {
+  font-family: 'Playfair Display', serif;
+}
+
+::selection {
+  background: #D6B43F;
+  color: #080B15;
+}
+
+
+
+/* Market ticker animation */
+.ticker-track {
+  animation: ticker-scroll 35s linear infinite;
+  width: max-content;
+}
+
+.ticker-track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes ticker-scroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+
+/* Trade Nest - Horizontal Hero Image Slider */
+
+
+html {
+  scroll-behavior: smooth;
+}
+
+#hero {
+  isolation: isolate;
+}
+
+#hero img {
+  display: block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #hero *,
+  #hero *::before,
+  #hero *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
