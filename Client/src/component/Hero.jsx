@@ -1,15 +1,12 @@
-import hero_1 from "../assets/Hero-img/hero_1.jpg";
-import hero_2 from "../assets/Hero-img/hero_2.jpg";
-import hero_3 from "../assets/Hero-img/hero_3.jpg";
-import hero_4 from "../assets/Hero-img/hero_4.jpg";
+
 import { useEffect, useState } from "react";
 
 const heroImages = [
-  hero_1,
-  hero_2,
-  hero_3,
-  hero_4
-];
+  "/images/Hero-img/hero_1.jpg",
+  "/images/Hero-img/hero_2.jpg",
+  "/images/Hero-img/hero_3.jpg",
+  "/images/Hero-img/hero_4.jpg",
+]
 
 export default function Hero() {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -26,7 +23,7 @@ export default function Hero() {
   return (
     <section
       id="hero"
-      className="relative isolate min-h-[590px] overflow-hidden bg-[#080B15] text-white sm:min-h-[640px] lg:min-h-[690px]"
+      className="relative isolate min-h-147.5 overflow-hidden bg-[#080B15] text-white sm:min-h-160 lg:min-h-172.5"
     >
       {/* Horizontal image slider */}
       <div className="absolute inset-0 overflow-hidden">
@@ -57,14 +54,14 @@ export default function Hero() {
 
       {/* Dark overlays for text readability */}
       <div className="absolute inset-0 bg-[#080B15]/45" />
-      <div className="absolute inset-0 bg-gradient-to-r from-[#080B15] via-[#080B15]/90 to-[#080B15]/25" />
-      <div className="absolute inset-0 bg-gradient-to-t from-[#080B15] via-transparent to-[#080B15]/40" />
+      <div className="absolute inset-0 bg-linear-to-r from-[#080B15] via-[#080B15]/90 to-[#080B15]/25" />
+      <div className="absolute inset-0 bg-linear-to-t from-[#080B15] via-transparent to-[#080B15]/40" />
 
       {/* Gold glow */}
       <div className="pointer-events-none absolute -left-32 top-20 h-80 w-80 rounded-full bg-[#D6B43F]/10 blur-[120px]" />
 
       {/* Hero content */}
-      <div className="relative mx-auto flex min-h-[590px] max-w-7xl items-center px-5 py-20 sm:min-h-[640px] sm:px-8 lg:min-h-[690px] lg:px-10">
+      <div className="relative mx-auto flex min-h-147.5 max-w-7xl items-center px-5 py-20 sm:min-h-160 sm:px-8 lg:min-h-172.5 lg:px-10">
 
         <div className="max-w-2xl">
 
@@ -98,7 +95,7 @@ export default function Hero() {
           <div className="mt-8 flex flex-wrap gap-3">
             <a
               href="#listings"
-              className="group inline-flex items-center gap-3 rounded-lg bg-gradient-to-r from-[#E4C342] to-[#B89525] px-6 py-3.5 text-sm font-bold text-[#080B15] shadow-lg shadow-[#D6B43F]/20 transition duration-300 hover:-translate-y-1 hover:shadow-[#D6B43F]/40"
+              className="group inline-flex items-center gap-3 rounded-lg bg-linear-to-r from-[#E4C342] to-[#B89525] px-6 py-3.5 text-sm font-bold text-[#080B15] shadow-lg shadow-[#D6B43F]/20 transition duration-300 hover:-translate-y-1 hover:shadow-[#D6B43F]/40"
             >
               Explore Courses
               <span className="transition-transform group-hover:translate-x-1">
