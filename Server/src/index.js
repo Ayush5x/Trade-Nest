@@ -3,6 +3,7 @@ import cors from "cors";
 import express from "express";
 import mongoose from "mongoose";
 import { env } from "./config/env.js";
+import { User } from "./models/User.js";
 import authRoutes from "./routes/authRoutes.js";
 
 const app = express();
@@ -24,9 +25,10 @@ app.use((err, req, res, next) => {
 
 try {
   await mongoose.connect(env.mongoUri);
+  await User.init(); // make sure the unique email index exists before signups
   console.log("MongoDB connected");
 } catch (err) {
-  console.error("MongoDB connection failed:", err.message);
+  console.error("MongoDB setup failed:", err.message);
   process.exit(1);
 }
 

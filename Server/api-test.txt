@@ -1,0 +1,46 @@
+
+1) SIGNUP
+POST http://localhost:5000/api/auth/signup
+{ "name": "Ravi Patil", "email": "ravi@example.com", "password": "Ravi@12345" }
+Result: 201, user disel
+ 
+2) WHOAMI (login asatana)
+GET http://localhost:5000/api/auth/whoami
+Body: none
+Result: 200, Ravi disel
+ 
+3) LOGOUT
+POST http://localhost:5000/api/auth/logout
+Body: none
+Result: 200, "Logged out"
+ 
+4) WHOAMI (logout nantar)
+GET http://localhost:5000/api/auth/whoami
+Body: none
+Result: 401, "Not logged in"
+ 
+5) LOGIN
+POST http://localhost:5000/api/auth/login
+{ "email": "ravi@example.com", "password": "Ravi@12345" }
+Result: 200, user disel
+ 
+6) LOGIN - chukicha password
+POST http://localhost:5000/api/auth/login
+{ "email": "ravi@example.com", "password": "wrong12345" }
+Result: 401, "Invalid email or password"
+ 
+7) SIGNUP - tich email parat
+POST http://localhost:5000/api/auth/signup
+{ "name": "Ravi Patil", "email": "ravi@example.com", "password": "Ravi@12345" }
+Result: 409, "This email is already registered"
+ 
+8) SIGNUP - chhota password
+POST http://localhost:5000/api/auth/signup
+{ "name": "Test", "email": "test@example.com", "password": "123" }
+Result: 400, "Password must be at least 8 characters and at most 72 bytes"
+ 
+9) SIGNUP - chukicha email
+POST http://localhost:5000/api/auth/signup
+{ "name": "Test", "email": "abc", "password": "Test@12345" }
+Result: 400, "A valid email is required"
+ 

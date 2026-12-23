@@ -15,6 +15,45 @@ const DUMMY_HASH = bcrypt.hashSync("dummy-password", 12);
 
 const publicUser = (user) => ({ id: user.id, name: user.name, email: user.email });
 
+function startSession(res, user) {
+  const token = jwt.sign({}, env.jwtSecret, {
+    subject: user.id,
+    expiresIn: env.sessionSeconds,
+  });
+  res.cookie("token", token, { ...cookieOptions, maxAge: env.sessionSeconds * 1000 });
+}
+
+export async function signup(req, res) {
+  const { name, email, password } = req.body ?? {};
+  if (typeof name !== "string" || !name.trim()) {
+    return res.status(400).json({ message: "Name is required" });
+  }
+  if (typeof email !== "string" || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+    return res.status(400).json({ message: "A valid email is required" });
+  }
+  // bcrypt only uses the first 72 bytes of a password
+  if (typeof password !== "string" || password.length < 8 || Buffer.byteLength(password) > 72) {
+    return res
+      .status(400)
+      .json({ message: "Password must be at least 8 characters and at most 72 bytes" });
+  }
+
+  let user;
+  try {
+    const passwordHash = await bcrypt.hash(password, 12);
+    user = await User.create({ name, email, passwordHash });
+  } catch (err) {
+    // 11000 = the unique index on email rejected a duplicate
+    if (err.code === 11000) {
+      return res.status(409).json({ message: "This email is already registered" });
+    }
+    throw err;
+  }
+
+  startSession(res, user);
+  res.status(201).json({ user: publicUser(user) });
+}
+
 export async function login(req, res) {
   const { email, password } = req.body ?? {};
   // The string check also blocks NoSQL injection such as { "email": { "$ne": null } }
@@ -28,11 +67,7 @@ export async function login(req, res) {
     return res.status(401).json({ message: "Invalid email or password" });
   }
 
-  const token = jwt.sign({}, env.jwtSecret, {
-    subject: user.id,
-    expiresIn: env.sessionSeconds,
-  });
-  res.cookie("token", token, { ...cookieOptions, maxAge: env.sessionSeconds * 1000 });
+  startSession(res, user);
   res.json({ user: publicUser(user) });
 }
 
