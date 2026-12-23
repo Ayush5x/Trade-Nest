@@ -3,9 +3,10 @@ dns.setServers(['8.8.8.8', '1.1.1.1']);
 
 const express = require("express");
 const cors = require("cors");
+const mongoose = require('mongoose');
 require("dotenv").config();
 const connectDB = require("./src/db/db.js");
-const profileRoutes = require("./routes/profileRoutes");
+const profileRoutes = require("./src/routes/profileRoutes");
 
 const app = express();
 
