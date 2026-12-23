@@ -1,9 +1,11 @@
 const dns = require('node:dns');
 dns.setServers(['8.8.8.8', '1.1.1.1']);
+
 const express = require("express");
 const cors = require("cors");
 require("dotenv").config();
-const connectDB= require("./src/db/db.js");
+const connectDB = require("./src/db/db.js");
+const profileRoutes = require("./routes/profileRoutes");
 
 const app = express();
 
@@ -11,8 +13,11 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-// Basic Routes
-connectDB()
+// Connect Database
+connectDB();
+
+// Routes
+app.use("/api/profile", profileRoutes);
 
 app.get("/", (req, res) => {
   res.send("Trade-Nest API is running!");
