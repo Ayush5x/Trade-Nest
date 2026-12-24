@@ -5,6 +5,7 @@ const footerLinks = {
     { label: "Home", to: "/" },
     { label: "Courses", to: "/courses" },
     { label: "Research", to: "/research" },
+    { label: "Market tools", to: "/tools" },
   ],
   Learn: [
     { label: "About Trade Nest", to: "/#about" },

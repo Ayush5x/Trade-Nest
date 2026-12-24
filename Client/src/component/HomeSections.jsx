@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { marketTools } from "../data/marketTools";
 
 function HomeSections() {
   return (
@@ -106,35 +107,16 @@ function HomeSections() {
               company screening and options analysis. Review each provider’s
               terms and data before relying on it.
             </p>
+            <Link
+              to="/tools"
+              className="mt-5 inline-flex rounded-lg border border-[#D4AF37]/50 px-5 py-3 font-semibold text-[#E4C342] transition hover:-translate-y-0.5 hover:bg-[#D4AF37]/10"
+            >
+              Explore all tools
+            </Link>
           </div>
 
           <div className="mt-8 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
-            {[
-              {
-                name: "TradingView",
-                category: "Charts & screening",
-                description: "Explore interactive charts, technical indicators and stock screening.",
-                url: "https://in.tradingview.com/",
-              },
-              {
-                name: "NSE Option Chain",
-                category: "Exchange data",
-                description: "View NSE listed options by underlying, expiry and strike.",
-                url: "https://www.nseindia.com/option-chain",
-              },
-              {
-                name: "Screener.in",
-                category: "Company research",
-                description: "Review Indian listed-company financials and create stock screens.",
-                url: "https://www.screener.in/",
-              },
-              {
-                name: "Sensibull",
-                category: "Options analysis",
-                description: "Explore option chains, strategy analysis and options charts.",
-                url: "https://sensibull.com/",
-              },
-            ].map((tool, index) => (
+            {marketTools.map((tool, index) => (
               <article
                 key={tool.name}
                 className="motion-card animate-enter flex flex-col rounded-xl border border-white/10 bg-[#080B15] p-6"

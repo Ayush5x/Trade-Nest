@@ -23,7 +23,7 @@ function Testimonials() {
   return (
     <section
       id="testimonials"
-      className="bg-[#080B15] px-6 py-16 text-white sm:py-20"
+      className="scroll-mt-24 bg-[#080B15] px-6 py-16 text-white sm:py-20"
     >
       <div className="mx-auto max-w-7xl">
         <div className="mb-10 text-center">

@@ -9,7 +9,7 @@ function Navbar() {
    { name: 'Courses', href: '/courses' },
     { name: 'Research', href: '/research' },
     { name: 'Trading Journal', href: '/journal' },
-    { name: 'Tools', href: '/#tools' },
+    { name: 'Tools', href: '/tools' },
     { name: 'About', href: '/#about' },
     { name: 'Testimonials', href: '/#testimonials' },
     { name: 'Contact', href: '/contact' },
