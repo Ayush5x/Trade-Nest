@@ -17,7 +17,7 @@ function MarketTicker() {
 
         {/* Market Icon */}
         <div className="h-full flex items-center justify-center
-          px-5 `bg-linear-to- from-[#E4C342] to-[#B89525]
+          px-5 bg-linear-to- from-[#E4C342] to-[#B89525]
           text-[#080B15] shrink-0">
 
           <svg

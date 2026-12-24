@@ -1,43 +1,100 @@
-import MarketTicker from "./component/MarketTicker";
-import Navbar from "./component/NavBar";
-import Hero from "./component/Hero";
+import { BrowserRouter, Routes, Route, Link  } from 'react-router-dom';
+import Courses, {courses} from './Pages/Courses';
+import MarketTicker from './component/MarketTicker'
+import Navbar from './component/Navbar'
+import Hero from './component/Hero'
+import Consultation from './Pages/Consultation';
+
+import Research from './Pages/Research'
+
+function Home() {
+  return (
+    <main className="min-h-screen bg-white">
+      <Hero />
+
+      <section id="listings" className="bg-[#060B14] px-6 py-16 text-white">
+  <div className="mx-auto max-w-7xl">
+    <div className="mb-8 flex items-end justify-between gap-4">
+      <div>
+        <p className="text-sm font-semibold uppercase tracking-widest text-[#D4AF37]">
+          Learn from experts
+        </p>
+        <h2 className="mt-2 text-3xl font-bold sm:text-4xl">
+          Featured Courses
+        </h2>
+      </div>
+
+      <Link
+        to="/courses"
+        className="shrink-0 font-semibold text-[#D4AF37] hover:text-white"
+      >
+        View all courses →
+      </Link>
+    </div>
+
+    <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {courses.slice(0, 3).map((course) => (
+        <article
+          key={course.id}
+          className="overflow-hidden rounded-2xl border border-white/10 bg-[#0B1221]"
+        >
+          <div className="relative h-52 overflow-hidden">
+            <img
+              src={course.image}
+              alt={course.title}
+              className="h-full w-full object-cover"
+            />
+            <span className="absolute left-4 top-4 rounded bg-[#D4AF37] px-3 py-1 text-xs font-bold text-black">
+              {course.badge}
+            </span>
+          </div>
+
+          <div className="p-5">
+            <p className="text-xs font-semibold uppercase text-[#D4AF37]">
+              {course.category}
+            </p>
+            <h3 className="mt-2 text-xl font-bold">{course.title}</h3>
+            <p className="mt-3 text-sm text-gray-400">
+              {course.level} · {course.duration} · ★ {course.rating}
+            </p>
+
+            <div className="mt-5 flex items-center justify-between border-t border-white/10 pt-4">
+              <span className="text-xl font-bold text-[#D4AF37]">
+                {course.price}
+              </span>
+              <Link
+                to="/courses"
+                className="rounded-lg bg-[#D4AF37] px-4 py-2 text-sm font-bold text-black hover:bg-[#F1D36B]"
+              >
+                View course
+              </Link>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+      {/* Home page ke baaki sections */}
+    </main>
+  )
+}
 
 function App() {
   return (
-    <>
-      {/* Market Ticker */}
-      <MarketTicker/>
-
-      {/* Navigation Bar */}
+    <BrowserRouter>
+      <MarketTicker />
       <Navbar />
 
-      {/* Website Content */}
-      <main id="home" className="min-h-screen bg-white">
-        <Hero />
-
-        {/* Next sections will be added here */}
-        <section id="listings">
-          {/* Courses */}
-        </section>
-
-        <section id="research">
-          {/* Research */}
-        </section>
-
-        <section id="about">
-          {/* About */}
-        </section>
-
-        <section id="testimonials">
-          {/* Testimonials */}
-        </section>
-
-        <section id="contact">
-          {/* Contact */}
-        </section>
-      </main>
-    </>
-  );
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/courses" element={<Courses />} />
+        <Route path="/research" element={<Research/>}/>
+        <Route path="/consultation" element={<Consultation />} />
+      </Routes>
+    </BrowserRouter>
+  )
 }
 
-export default App;
+export default App

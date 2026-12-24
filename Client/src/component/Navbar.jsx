@@ -1,12 +1,13 @@
-
+import { Link } from 'react-router-dom'
 import { useState } from 'react'
 
 function Navbar() {
   const [isOpen, setIsOpen] = useState(false)
 
   const navLinks = [
-    { name: 'Courses', href: '#listings' },
-    { name: 'Research', href: '#research' },
+    { name: 'Home', href: '#' },
+   { name: 'Courses', href: '/courses' },
+    { name: 'Research', href: '/research' },
     { name: 'Trading Journal', href: '#journal' },
     { name: 'Tools', href: '#risk-calculator' },
     { name: 'About', href: '#about' },
@@ -83,17 +84,14 @@ function Navbar() {
             </a>
 
             {/* Consultation Button */}
-            <a
-              href="#contact"
-              className="hidden sm:inline-flex items-center gap-2
-              rounded-xl bg-linear-to-r from-[#E4C342] to-[#B89525]
-              px-4 py-3 text-sm font-bold text-[#090C16]
-              transition-all duration-300 hover:scale-105
-              hover:shadow-lg hover:shadow-[#D6B43F]/20"
-            >
-              Book Free Consultation
-              <i className="fa-solid fa-arrow-right text-xs"></i>
-            </a>
+            
+              <Link
+               to="/consultation"
+               onClick={closeMenu}
+                className="block rounded-xl bg-linear-to-r from-[#E4C342] to-[#B89525] py-3 text-center font-bold text-[#090C16]"
+              >
+                Book Free Consultation
+              </Link>
 
             {/* Mobile Menu Button */}
             <button
@@ -138,14 +136,14 @@ function Navbar() {
             Login
           </a>
 
-          <a
-            href="#contact"
+          
+            <Link to="/consultation">
             onClick={closeMenu}
             className="block rounded-xl bg-linear-to-r from-[#E4C342] to-[#B89525]
             py-3 text-center font-bold text-[#090C16]"
-          >
+          
             Book Free Consultation
-          </a>
+          </Link>
         </div>
       )}
     </header>
