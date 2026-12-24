@@ -11,6 +11,7 @@ import Footer from './component/Footer';
 import Journal from './Pages/Journal';
 import Login from './Pages/Login';
 import Tools from './Pages/Tools';
+import Signup from './Pages/Signup';
 
 import Research from './Pages/Research'
 
@@ -102,6 +103,7 @@ function App() {
         <Route path="/research" element={<Research/>}/>
         <Route path="/journal" element={<Journal />} />
         <Route path="/login" element={<Login />} />
+        <Route path="/signup" element={<Signup />} />
         <Route path="/tools" element={<Tools />} />
         <Route path="/consultation" element={<Consultation />} />
         <Route path="/contact" element={<Contact />} />

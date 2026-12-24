@@ -97,6 +97,12 @@ function Login() {
             Contact us
           </Link>
         </p>
+        <p className="mt-5 text-center text-sm text-gray-400">
+          Don&apos;t have an account?{" "}
+          <Link to="/signup" className="font-semibold text-[#D4AF37] hover:text-[#F1D36B]">
+            Create account
+          </Link>
+        </p>
       </section>
     </main>
   );
