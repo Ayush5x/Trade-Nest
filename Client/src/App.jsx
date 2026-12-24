@@ -4,6 +4,7 @@ import MarketTicker from './component/MarketTicker'
 import Navbar from './component/Navbar'
 import Hero from './component/Hero'
 import Consultation from './Pages/Consultation';
+import Contact from './Pages/Contact';
 
 import Research from './Pages/Research'
 
@@ -36,7 +37,8 @@ function Home() {
       {courses.slice(0, 3).map((course) => (
         <article
           key={course.id}
-          className="overflow-hidden rounded-2xl border border-white/10 bg-[#0B1221]"
+          className="overflow-hidden rounded-2xl border border-white/10 bg-[#0B1221] motion-card animate-enter"
+          style={{ animationDelay: `${course.id * 90}ms` }}
         >
           <div className="relative h-52 overflow-hidden">
             <img
@@ -92,6 +94,7 @@ function App() {
         <Route path="/courses" element={<Courses />} />
         <Route path="/research" element={<Research/>}/>
         <Route path="/consultation" element={<Consultation />} />
+        <Route path="/contact" element={<Contact />} />
       </Routes>
     </BrowserRouter>
   )

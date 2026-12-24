@@ -1,33 +1,33 @@
-import { Link } from 'react-router-dom'
+﻿import { Link } from 'react-router-dom'
 import { useState } from 'react'
 
 function Navbar() {
   const [isOpen, setIsOpen] = useState(false)
 
   const navLinks = [
-    { name: 'Home', href: '#' },
+    { name: 'Home', href: '/' },
    { name: 'Courses', href: '/courses' },
     { name: 'Research', href: '/research' },
     { name: 'Trading Journal', href: '#journal' },
     { name: 'Tools', href: '#risk-calculator' },
     { name: 'About', href: '#about' },
     { name: 'Testimonials', href: '#testimonials' },
-    { name: 'Contact', href: '#contact' },
+    { name: 'Contact', href: '/contact' },
   ]
 
   const closeMenu = () => setIsOpen(false)
 
   return (
-    <header className="sticky top-0 z-50 bg-[#080B15]/95 backdrop-blur-xl border-b border-white/10">
+    <header className="sticky top-0 z-50 bg-[#080B15]/95 backdrop-blur-xl border-b border-white/10 ticker-enter">
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-20">
+        <div className="flex h-20 items-center justify-between">
 
           {/* Logo */}
           <a
-            href="#hero"
+            href="/"
             onClick={closeMenu}
-            className="flex items-center gap-3 shrink-0"
+            className="flex shrink-0 items-center gap-3"
           >
             <div className="w-11 h-11 rounded-xl bg-white flex items-center justify-center p-1.5">
               <svg viewBox="0 0 100 100" className="w-full h-full">
@@ -47,7 +47,7 @@ function Navbar() {
                 Trade<span className="text-[#D6B43F]">Nest</span>
               </div>
               <div className="text-[10px] tracking-[2px] uppercase text-gray-400">
-                Trading Academy • Pune
+                Trading Academy â€¢ Pune
               </div>
             </div>
           </a>
@@ -55,10 +55,10 @@ function Navbar() {
           {/* Desktop Navigation */}
           <nav className="hidden lg:flex items-center gap-6 text-sm font-medium text-gray-300">
             {navLinks.map((link) => (
-              <a
+            <a
                 key={link.name}
                 href={link.href}
-                className="relative whitespace-nowrap hover:text-[#D6B43F] transition-colors duration-300"
+              className="relative whitespace-nowrap transition-colors duration-300 hover:-translate-y-0.5 hover:text-[#D6B43F]"
               >
                 {link.name}
               </a>
@@ -86,9 +86,9 @@ function Navbar() {
             {/* Consultation Button */}
             
               <Link
-               to="/consultation"
-               onClick={closeMenu}
-                className="block rounded-xl bg-linear-to-r from-[#E4C342] to-[#B89525] py-3 text-center font-bold text-[#090C16]"
+                to="/consultation"
+                onClick={closeMenu}
+                className="hidden sm:inline-flex items-center gap-2 rounded-xl bg-linear-to-r from-[#E4C342] to-[#B89525] px-4 py-3 text-sm font-bold text-[#090C16] transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-[#D6B43F]/20"
               >
                 Book Free Consultation
               </Link>
@@ -98,7 +98,7 @@ function Navbar() {
               onClick={() => setIsOpen(!isOpen)}
               aria-label="Toggle Menu"
               aria-expanded={isOpen}
-              className="lg:hidden rounded-xl border border-[#D6B43F]/40 p-2.5 text-[#D6B43F]"
+              className="lg:hidden rounded-xl border border-[#D6B43F]/40 p-2.5 text-[#D6B43F] transition duration-200 hover:rotate-3 hover:bg-[#D6B43F]/10"
             >
               <i
                 className={`fa-solid ${
@@ -112,7 +112,7 @@ function Navbar() {
 
       {/* Mobile Navigation */}
       {isOpen && (
-        <div className="lg:hidden bg-[#0D1220] border-t border-[#D6B43F]/20 px-4 pt-3 pb-6 space-y-2">
+        <div className="lg:hidden bg-[#0D1220] border-t border-[#D6B43F]/20 px-4 pt-3 pb-6 space-y-2 animate-menu-enter">
 
           {navLinks.map((link) => (
             <a
@@ -129,7 +129,7 @@ function Navbar() {
           <a
             href="/login"
             onClick={closeMenu}
-            className="flex items-center justify-center gap-2 rounded-xl
+              className="flex items-center justify-center gap-2 rounded-xl
             border border-[#D6B43F]/50 py-3 font-semibold text-[#E4C342]"
           >
             <i className="fa-regular fa-user"></i>
@@ -137,13 +137,13 @@ function Navbar() {
           </a>
 
           
-            <Link to="/consultation">
-            onClick={closeMenu}
-            className="block rounded-xl bg-linear-to-r from-[#E4C342] to-[#B89525]
-            py-3 text-center font-bold text-[#090C16]"
-          
-            Book Free Consultation
-          </Link>
+            <Link
+              to="/consultation"
+              onClick={closeMenu}
+              className="block rounded-xl bg-linear-to-r from-[#E4C342] to-[#B89525] py-3 text-center font-bold text-[#090C16]"
+            >
+              Book Free Consultation
+            </Link>
         </div>
       )}
     </header>
@@ -151,3 +151,4 @@ function Navbar() {
 }
 
 export default Navbar
+

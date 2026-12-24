@@ -4,7 +4,7 @@ function Research() {
     <section className="min-h-screen bg-[#060B14] text-white">
 
       {/* Hero Section */}
-      <div className="max-w-7xl mx-auto px-6 py-20">
+      <div className="max-w-7xl mx-auto px-6 py-20 animate-enter">
 
         <span className="text-[#D4AF37] text-sm font-semibold tracking-[4px] uppercase">
           TradeNest Intelligence
@@ -41,7 +41,7 @@ function Research() {
 
             <div
               key={market.name}
-              className="bg-[#0B1221] border border-white/10 rounded-xl p-6 hover:border-[#D4AF37] transition"
+              className="bg-[#0B1221] border border-white/10 rounded-xl p-6 hover:border-[#D4AF37] transition motion-card animate-enter"
             >
 
               <p className="text-gray-400 text-sm">
@@ -94,7 +94,7 @@ function Research() {
 
             <div
               key={item.title}
-              className="bg-[#0B1221] border border-white/10 p-8 rounded-2xl hover:border-[#D4AF37] hover:-translate-y-2 transition duration-300"
+              className="bg-[#0B1221] border border-white/10 p-8 rounded-2xl hover:border-[#D4AF37] hover:-translate-y-2 transition duration-300 motion-card animate-enter"
             >
 
               <h3 className="text-xl font-bold text-[#D4AF37]">

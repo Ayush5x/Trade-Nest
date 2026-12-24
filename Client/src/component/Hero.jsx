@@ -1,5 +1,6 @@
 
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 
 const heroImages = [
   "/images/Hero-img/hero_1.jpg",
@@ -43,7 +44,7 @@ export default function Hero() {
               <img
                 src={image}
                 alt={`Trade Nest trading visual ${index + 1}`}
-                className="h-full w-full object-cover object-center"
+                className="h-full w-full object-cover object-center animate-image-drift"
                 fetchPriority={index === 0 ? "high" : "auto"}
                 loading={index === 0 ? "eager" : "lazy"}
               />
@@ -66,7 +67,7 @@ export default function Hero() {
         <div className="max-w-2xl">
 
           {/* Label */}
-          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#D6B43F]/30 bg-black/30 px-4 py-2 backdrop-blur-md">
+          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#D6B43F]/30 bg-black/30 px-4 py-2 backdrop-blur-md animate-enter">
             <span className="h-2 w-2 animate-pulse rounded-full bg-[#D6B43F]" />
             <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#E4C342] sm:text-xs">
               Trade Nest · Trading Academy
@@ -74,7 +75,7 @@ export default function Hero() {
           </div>
 
           {/* Heading */}
-          <h1 className="text-4xl font-bold leading-[1.15] tracking-tight sm:text-5xl lg:text-[58px]">
+          <h1 className="text-4xl font-bold leading-[1.15] tracking-tight sm:text-5xl lg:text-[58px] animate-enter animate-enter-1">
             Learn the Market.
             <br />
             <span className="text-[#E4C342]">
@@ -85,14 +86,14 @@ export default function Hero() {
           </h1>
 
           {/* Description */}
-          <p className="mt-6 max-w-lg text-sm leading-7 text-gray-300 sm:text-base">
+          <p className="mt-6 max-w-lg text-sm leading-7 text-gray-300 sm:text-base animate-enter animate-enter-2">
             Discover the world of trading through practical learning,
             market analysis and smart risk management.
             Build your knowledge with Trade Nest.
           </p>
 
           {/* Buttons */}
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="mt-8 flex flex-wrap gap-3 animate-enter animate-enter-3">
             <a
               href="#listings"
               className="group inline-flex items-center gap-3 rounded-lg bg-linear-to-r from-[#E4C342] to-[#B89525] px-6 py-3.5 text-sm font-bold text-[#080B15] shadow-lg shadow-[#D6B43F]/20 transition duration-300 hover:-translate-y-1 hover:shadow-[#D6B43F]/40"
@@ -103,17 +104,17 @@ export default function Hero() {
               </span>
             </a>
 
-            <a
-              href="#contact"
-              className="inline-flex items-center gap-3 rounded-lg border border-white/30 bg-white/5 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-md transition duration-300 hover:border-[#D6B43F] hover:bg-[#D6B43F]/10"
+            <Link
+              to="/consultation"
+              className="inline-flex items-center gap-3 rounded-lg border border-white/30 bg-white/5 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-[#D6B43F] hover:bg-[#D6B43F]/10 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E4C342]"
             >
               Book Free Consultation
               <span className="text-[#E4C342]">↗</span>
-            </a>
+            </Link>
           </div>
 
           {/* Bottom features */}
-          <div className="mt-10 flex flex-wrap gap-x-6 gap-y-3 border-t border-white/15 pt-6">
+          <div className="mt-10 flex flex-wrap gap-x-6 gap-y-3 border-t border-white/15 pt-6 animate-enter animate-enter-4">
             {["Market Fundamentals", "Technical Analysis", "Risk Management"].map(
               (item) => (
                 <div key={item} className="flex items-center gap-2">

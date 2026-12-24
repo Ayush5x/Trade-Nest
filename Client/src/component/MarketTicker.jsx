@@ -11,14 +11,14 @@ const marketData = [
 
 function MarketTicker() {
   return (
-    <div className="w-full bg-[#080B15] border-b border-white/10 overflow-hidden">
+    <div className="w-full bg-[#080B15] border-b border-white/10 overflow-hidden ticker-enter">
 
       <div className="flex items-center h-12">
 
         {/* Market Icon */}
         <div className="h-full flex items-center justify-center
           px-5 bg-linear-to- from-[#E4C342] to-[#B89525]
-          text-[#080B15] shrink-0">
+          text-[#080B15] shrink-0 animate-soft-float">
 
           <svg
             className="w-7 h-7"

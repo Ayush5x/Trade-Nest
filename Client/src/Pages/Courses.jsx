@@ -88,7 +88,7 @@ function Courses() {
     <section className="min-h-screen bg-[#060B14] text-white px-6 py-20">
 
       {/* Header */}
-      <div className="max-w-7xl mx-auto text-center mb-16">
+      <div className="max-w-7xl mx-auto text-center mb-16 animate-enter">
         <span className="text-[#D4AF37] text-sm font-semibold tracking-[4px] uppercase">
           TradeNest Academy
         </span>
@@ -121,7 +121,7 @@ function Courses() {
           ].map((category) => (
             <div
               key={category}
-              className="p-7 rounded-xl border border-white/10 bg-[#0B1221] hover:border-[#D4AF37] transition duration-300 cursor-pointer"
+              className="p-7 rounded-xl border border-white/10 bg-[#0B1221] hover:border-[#D4AF37] transition duration-300 cursor-pointer motion-card animate-enter"
             >
               <h3 className="text-lg font-semibold">{category}</h3>
               <p className="text-gray-500 text-sm mt-3">
@@ -155,7 +155,8 @@ function Courses() {
           {courses.map((course) => (
             <div
               key={course.id}
-              className="group bg-[#0B1221] border border-white/10 rounded-2xl overflow-hidden hover:border-[#D4AF37]/60 hover:-translate-y-2 transition duration-500"
+              className="group bg-[#0B1221] border border-white/10 rounded-2xl overflow-hidden hover:border-[#D4AF37]/60 hover:-translate-y-2 transition duration-500 motion-card animate-enter"
+              style={{ animationDelay: `${course.id * 80}ms` }}
             >
 
               {/* Course Image */}

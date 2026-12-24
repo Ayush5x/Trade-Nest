@@ -22,7 +22,7 @@ function Consultation() {
 
   return (
     <main className="min-h-screen bg-[#060B14] px-6 py-16 text-white">
-      <div className="mx-auto max-w-2xl">
+      <div className="mx-auto max-w-2xl animate-enter">
         <p className="text-sm font-semibold uppercase tracking-widest text-[#D4AF37]">
           Trade Nest Academy
         </p>
@@ -33,7 +33,7 @@ function Consultation() {
 
         <form
           onSubmit={handleSubmit}
-          className="mt-8 space-y-5 rounded-2xl border border-white/10 bg-[#0B1221] p-6 sm:p-8"
+          className="mt-8 space-y-5 rounded-2xl border border-white/10 bg-[#0B1221] p-6 sm:p-8 animate-enter animate-enter-2"
         >
           <label className="block">
             <span className="mb-2 block text-sm">Your name</span>
