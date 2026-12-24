@@ -5,12 +5,17 @@ import Navbar from './component/Navbar'
 import Hero from './component/Hero'
 import Consultation from './Pages/Consultation';
 import Contact from './Pages/Contact';
+import HomeSections from './component/HomeSections';
+import Testimonials from './component/Testimonials';
+import Footer from './component/Footer';
+import Journal from './Pages/Journal';
+import Login from './Pages/Login';
 
 import Research from './Pages/Research'
 
 function Home() {
   return (
-    <main className="min-h-screen bg-white">
+    <main className="min-h-screen bg-[#080B15]">
       <Hero />
 
       <section id="listings" className="bg-[#060B14] px-6 py-16 text-white">
@@ -78,7 +83,8 @@ function Home() {
   </div>
 </section>
 
-      {/* Home page ke baaki sections */}
+      <HomeSections />
+      <Testimonials />
     </main>
   )
 }
@@ -93,9 +99,12 @@ function App() {
         <Route path="/" element={<Home />} />
         <Route path="/courses" element={<Courses />} />
         <Route path="/research" element={<Research/>}/>
+        <Route path="/journal" element={<Journal />} />
+        <Route path="/login" element={<Login />} />
         <Route path="/consultation" element={<Consultation />} />
         <Route path="/contact" element={<Contact />} />
       </Routes>
+      <Footer />
     </BrowserRouter>
   )
 }

@@ -8,10 +8,10 @@ function Navbar() {
     { name: 'Home', href: '/' },
    { name: 'Courses', href: '/courses' },
     { name: 'Research', href: '/research' },
-    { name: 'Trading Journal', href: '#journal' },
-    { name: 'Tools', href: '#risk-calculator' },
-    { name: 'About', href: '#about' },
-    { name: 'Testimonials', href: '#testimonials' },
+    { name: 'Trading Journal', href: '/journal' },
+    { name: 'Tools', href: '/#tools' },
+    { name: 'About', href: '/#about' },
+    { name: 'Testimonials', href: '/#testimonials' },
     { name: 'Contact', href: '/contact' },
   ]
 
@@ -47,7 +47,7 @@ function Navbar() {
                 Trade<span className="text-[#D6B43F]">Nest</span>
               </div>
               <div className="text-[10px] tracking-[2px] uppercase text-gray-400">
-                Trading Academy â€¢ Pune
+                Trading Academy • Pune
               </div>
             </div>
           </a>
