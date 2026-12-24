@@ -19,5 +19,8 @@ export const env = {
   mongoUri: process.env.MONGO_URI,
   clientUrl: process.env.CLIENT_URL || "http://localhost:5173",
   jwtSecret: process.env.JWT_SECRET,
+  razorpayKeyId: process.env.RAZORPAY_KEY_ID,
+  razorpayKeySecret: process.env.RAZORPAY_KEY_SECRET,
+  razorpayWebhookSecret: process.env.RAZORPAY_WEBHOOK_SECRET,
   sessionSeconds: Math.floor(days * 24 * 60 * 60),
 };

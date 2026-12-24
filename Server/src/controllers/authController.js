@@ -13,7 +13,12 @@ const cookieOptions = {
 // Compared when the email is unknown, so both failures take similar time
 const DUMMY_HASH = bcrypt.hashSync("dummy-password", 12);
 
-const publicUser = (user) => ({ id: user.id, name: user.name, email: user.email });
+const publicUser = (user) => ({
+  id: user.id,
+  name: user.name,
+  email: user.email,
+  role: user.role,
+});
 
 function startSession(res, user) {
   const token = jwt.sign({}, env.jwtSecret, {

@@ -1,0 +1,79 @@
+COURSES + PAYMENT API TESTING (Postman)
+=======================================
+ 
+URL chi suruvat: http://localhost:5000
+Postman ek veli ekach user cha cookie thevto. Admin ani user badaltana
+parat login kara.
+ 
+ 
+A) ADMIN TAYAR KARA
+-------------------
+1) POST /api/auth/signup
+{ "name": "Admin", "email": "admin@example.com", "password": "Admin@12345" }
+ 
+2) Server folder madhe terminal var:
+npm run make-admin -- admin@example.com
+ 
+3) GET /api/auth/whoami
+Result: 200, "role": "admin"
+ 
+ 
+B) ADMIN: COURSES
+-----------------
+4) COURSE ADD
+POST /api/courses
+Body -> form-data (raw JSON nahi):
+  title        Text   React Course
+  description  Text   React suruvatipasun shika
+  price        Text   499
+  content      Text   https://example.com/react-videos
+  image        File   (JPG / PNG / WebP, 5 MB paryant)
+Result: 201. Response madhla "id" copy karun theva = COURSE_ID
+ 
+5) IMAGE BAGHA
+Browser madhe: http://localhost:5000 + response madhla imageUrl
+ 
+6) COURSE UPDATE (fakt je badlaycha te pathva)
+PATCH /api/courses/COURSE_ID
+Body -> raw -> JSON:
+{ "price": 599 }
+Navin image sathi: Body -> form-data -> image (File)
+Result: 200
+ 
+7) COURSE DELETE (he shevti kara)
+DELETE /api/courses/COURSE_ID
+Result: 200, "Course deleted"
+ 
+ 
+C) NORMAL USER
+--------------
+8) POST /api/auth/login
+{ "email": "ravi@example.com", "password": "Ravi@12345" }
+ 
+9) GET /api/courses                      Result: 200, sagle courses
+10) GET /api/courses/COURSE_ID           Result: 200, ek course
+11) DELETE /api/courses/COURSE_ID        Result: 403, "Admin access required"
+12) GET /api/courses/COURSE_ID/content   Result: 403, aadhi course vikat ghya
+ 
+13) PAYMENT ORDER (.env madhe Razorpay test keys lagtat)
+POST /api/payments/order
+{ "courseId": "COURSE_ID" }
+Result: 201, orderId disel
+Keys nastil tar: 503, "Payments are not set up yet"
+ 
+14) PAYMENT: he Postman madhun purna hot nahi. React madhun Razorpay
+Checkout ughdava lagta; to signature deto, ti POST /api/payments/verify
+la jaate.
+ 
+15) Payment nantar:
+GET /api/payments/my-courses             Result: 200, ghetlele courses
+GET /api/courses/COURSE_ID/content       Result: 200, content disel
+ 
+ 
+D) ADMIN: KONI KAAY GHETLA
+--------------------------
+16) Admin mhanun login karun:
+GET /api/admin/purchases
+GET /api/admin/purchases?courseId=COURSE_ID
+Result: 200, user name, email, course, amount, payment id, date
+ 
