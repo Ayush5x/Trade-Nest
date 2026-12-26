@@ -41,7 +41,7 @@ function Consultation() {
               required
               name="name"
               type="text"
-              className="w-full rounded-lg border border-white/15 bg-[#060B14] px-4 py-3 outline-none focus:border-[#D4AF37]"
+              className="w-full rounded-lg border border-white/15 bg-[#060B14] px-4 py-3 outline-none transition-all focus:border-[#D4AF37] focus:ring-2 focus:ring-[#D4AF37]/15"
               placeholder="Enter your name"
             />
           </label>
@@ -52,7 +52,7 @@ function Consultation() {
               required
               name="email"
               type="email"
-              className="w-full rounded-lg border border-white/15 bg-[#060B14] px-4 py-3 outline-none focus:border-[#D4AF37]"
+              className="w-full rounded-lg border border-white/15 bg-[#060B14] px-4 py-3 outline-none transition-all focus:border-[#D4AF37] focus:ring-2 focus:ring-[#D4AF37]/15"
               placeholder="you@example.com"
             />
           </label>
@@ -63,7 +63,7 @@ function Consultation() {
               required
               name="phone"
               type="tel"
-              className="w-full rounded-lg border border-white/15 bg-[#060B14] px-4 py-3 outline-none focus:border-[#D4AF37]"
+              className="w-full rounded-lg border border-white/15 bg-[#060B14] px-4 py-3 outline-none transition-all focus:border-[#D4AF37] focus:ring-2 focus:ring-[#D4AF37]/15"
               placeholder="Your phone number"
             />
           </label>
@@ -73,7 +73,7 @@ function Consultation() {
             <select
               name="course"
               defaultValue=""
-              className="w-full rounded-lg border border-white/15 bg-[#060B14] px-4 py-3 outline-none focus:border-[#D4AF37]"
+              className="w-full rounded-lg border border-white/15 bg-[#060B14] px-4 py-3 outline-none transition-all focus:border-[#D4AF37] focus:ring-2 focus:ring-[#D4AF37]/15"
             >
               <option value="">Choose a course</option>
               <option>Price Action Mastery</option>
@@ -85,7 +85,7 @@ function Consultation() {
 
           <button
             type="submit"
-            className="w-full rounded-lg bg-[#D4AF37] px-5 py-3 font-bold text-[#060B14] hover:bg-[#F1D36B]"
+            className="w-full rounded-lg bg-[#D4AF37] px-5 py-3 font-bold text-[#060B14] transition duration-200 hover:-translate-y-0.5 hover:bg-[#F1D36B] active:scale-[0.98]"
           >
             Send Consultation Request
           </button>

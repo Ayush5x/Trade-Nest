@@ -1,87 +1,4 @@
- 
-
- export const courses = [
-  {
-    id: 1,
-    title: "Price Action Mastery",
-    category: "Technical Analysis",
-    level: "Advanced",
-    rating: "4.9",
-    students: "2.5k+",
-    price: "₹14,999",
-    oldPrice: "₹19,999",
-    duration: "8 Weeks",
-    image: "/images/courses/priceAction.jpg",
-    badge: "Bestseller",
-  },
-  {
-    id: 2,
-    title: "Options Trading Pro",
-    category: "Options Trading",
-    level: "Intermediate",
-    rating: "4.8",
-    students: "1.8k+",
-    price: "₹9,999",
-    oldPrice: "₹14,999",
-    duration: "6 Weeks",
-    image: "/images/courses/optionTrading.jpg",
-    badge: "Popular",
-  },
-  {
-    id: 3,
-    title: "Stock Market Foundation",
-    category: "Stock Market",
-    level: "Beginner",
-    rating: "4.9",
-    students: "3.2k+",
-    price: "₹4,999",
-    oldPrice: "₹7,999",
-    duration: "4 Weeks",
-    image: "/images/courses/StockMarketFundamental.jpg",
-    badge: "Beginner Friendly",
-  },
-  {
-    id: 4,
-    title: "Intraday Trading Mastery",
-    category: "Intraday Trading",
-    level: "Intermediate",
-    rating: "4.8",
-    students: "1.5k+",
-    price: "₹7,999",
-    oldPrice: "₹11,999",
-    duration: "5 Weeks",
-    image: "/images/courses/IntradayTrading.jpg",
-    badge: "Trending",
-  },
-  {
-    id: 5,
-    title: "Technical Analysis Pro",
-    category: "Technical Analysis",
-    level: "Advanced",
-    rating: "4.9",
-    students: "2.1k+",
-    price: "₹12,999",
-    oldPrice: "₹17,999",
-    duration: "7 Weeks",
-    image: "/images/courses/TechnicalAnalysis.jpg",
-    badge: "Expert Choice",
-  },
-  {
-    id: 6,
-    title: "Swing Trading Strategy",
-    category: "Swing Trading",
-    level: "Intermediate",
-    rating: "4.7",
-    students: "1.2k+",
-    price: "₹6,999",
-    oldPrice: "₹9,999",
-    duration: "4 Weeks",
-    image:"/images/courses/SwingTrading.jpg",
-    badge: "New Course",
-  },
-
-
-];
+﻿import { courses } from "../data/courses";
 
 function Courses() {
   return (
@@ -118,10 +35,11 @@ function Courses() {
             "Technical Analysis",
             "Options Trading",
             "Price Action",
-          ].map((category) => (
+          ].map((category, index) => (
             <div
               key={category}
               className="p-7 rounded-xl border border-white/10 bg-[#0B1221] hover:border-[#D4AF37] transition duration-300 cursor-pointer motion-card animate-enter"
+              style={{ animationDelay: `${index * 80}ms` }}
             >
               <h3 className="text-lg font-semibold">{category}</h3>
               <p className="text-gray-500 text-sm mt-3">
@@ -135,7 +53,7 @@ function Courses() {
       {/* Featured Courses */}
       <div className="max-w-7xl mx-auto">
 
-        <div className="flex justify-between items-center mb-8">
+        <div className="flex justify-between items-center mb-8 animate-enter">
           <div>
             <span className="text-[#D4AF37] text-xs tracking-widest uppercase">
               Learn From Experts
@@ -146,7 +64,7 @@ function Courses() {
           </div>
 
           <button className="hidden sm:block text-[#D4AF37] hover:text-white transition">
-            View All →
+            View All â†’
           </button>
         </div>
 
@@ -191,7 +109,7 @@ function Courses() {
 
                 <div className="flex items-center gap-3 mt-4 text-sm text-gray-400">
                   <span className="text-yellow-400">
-                    ★ {course.rating}
+                    â˜… {course.rating}
                   </span>
                   <span>{course.students} Students</span>
                   <span>{course.duration}</span>
@@ -208,7 +126,7 @@ function Courses() {
                     </p>
                   </div>
 
-                  <button className="px-5 py-3 bg-[#D4AF37] text-black text-sm font-bold rounded-lg hover:bg-[#F1D36B] transition">
+                  <button className="px-5 py-3 bg-[#D4AF37] text-black text-sm font-bold rounded-lg transition duration-200 hover:-translate-y-0.5 hover:bg-[#F1D36B] active:scale-95">
                     Enroll Now
                   </button>
 

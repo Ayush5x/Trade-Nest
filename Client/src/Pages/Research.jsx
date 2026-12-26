@@ -24,7 +24,7 @@ function Research() {
       </div>
 
       {/* Market Overview */}
-      <div className="max-w-7xl mx-auto px-6 pb-16">
+      <div className="max-w-7xl mx-auto px-6 pb-16 animate-enter animate-enter-1">
 
         <h2 className="text-2xl font-bold mb-8">
           Market Overview
@@ -69,7 +69,7 @@ function Research() {
       </div>
 
       {/* Research Categories */}
-      <div className="max-w-7xl mx-auto px-6 pb-20">
+      <div className="max-w-7xl mx-auto px-6 pb-20 animate-enter animate-enter-2">
 
         <h2 className="text-3xl font-bold mb-8">
           Explore Research

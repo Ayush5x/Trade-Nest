@@ -71,7 +71,7 @@ function Journal() {
         <section className="mt-10 grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
           <form
             onSubmit={handleSubmit}
-            className="h-fit space-y-5 rounded-2xl border border-white/10 bg-[#0B1221] p-6 sm:p-8"
+            className="h-fit space-y-5 rounded-2xl border border-white/10 bg-[#0B1221] p-6 sm:p-8 animate-enter animate-enter-2"
           >
             <div>
               <h2 className="text-xl font-bold">Add a journal entry</h2>
@@ -150,7 +150,7 @@ function Journal() {
             </p>
           </form>
 
-          <section aria-labelledby="journal-entries-heading">
+          <section aria-labelledby="journal-entries-heading" className="animate-enter animate-enter-3">
             <div className="mb-5 flex items-end justify-between gap-4">
               <div>
                 <p className="text-sm font-semibold uppercase tracking-widest text-[#D4AF37]">
@@ -177,7 +177,7 @@ function Journal() {
                 {entries.map((entry) => (
                   <article
                     key={entry.id}
-                    className="rounded-2xl border border-white/10 bg-[#0B1221] p-5 sm:p-6"
+                    className="motion-card animate-enter rounded-2xl border border-white/10 bg-[#0B1221] p-5 sm:p-6"
                   >
                     <div className="flex flex-wrap items-start justify-between gap-3">
                       <div>

@@ -22,9 +22,9 @@ function Footer() {
   return (
     <footer className="border-t border-white/10 bg-[#050811] text-white">
       <div className="mx-auto max-w-7xl px-6 pb-8 pt-14 sm:px-8 lg:px-10">
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr] animate-enter">
           <div>
-            <Link to="/" className="inline-flex items-center gap-3 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]">
+            <Link to="/" className="inline-flex items-center gap-3 rounded-lg transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]">
               <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#D4AF37]/30 bg-[#D4AF37]/10 text-sm font-extrabold tracking-wide text-[#E4C342]">
                 TN
               </span>
@@ -50,7 +50,7 @@ function Footer() {
                   <li key={link.label}>
                     <Link
                       to={link.to}
-                      className="text-sm text-gray-400 transition-colors hover:text-white focus-visible:text-white focus-visible:outline-none"
+                      className="inline-block text-sm text-gray-400 transition-all hover:translate-x-1 hover:text-white focus-visible:translate-x-1 focus-visible:text-white focus-visible:outline-none"
                     >
                       {link.label}
                     </Link>

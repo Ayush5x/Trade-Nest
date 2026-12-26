@@ -42,8 +42,7 @@ function MarketTicker() {
           {[...marketData, ...marketData].map((item, index) => (
             <div
               key={index}
-              className="flex items-center gap-2 px-5
-              border-r border-white/10 whitespace-nowrap h-12"
+              className="flex h-12 items-center gap-2 whitespace-nowrap border-r border-white/10 px-5 transition-colors hover:bg-white/[0.04]"
             >
 
               <span className="text-xs sm:text-sm font-bold tracking-wide text-gray-400">

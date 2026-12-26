@@ -1,5 +1,6 @@
 import { BrowserRouter, Routes, Route, Link  } from 'react-router-dom';
-import Courses, {courses} from './Pages/Courses';
+import Courses from './Pages/Courses';
+import { courses } from './data/courses';
 import MarketTicker from './component/MarketTicker'
 import Navbar from './component/Navbar'
 import Hero from './component/Hero'
@@ -22,7 +23,7 @@ function Home() {
 
       <section id="listings" className="bg-[#060B14] px-6 py-16 text-white">
   <div className="mx-auto max-w-7xl">
-    <div className="mb-8 flex items-end justify-between gap-4">
+    <div className="mb-8 flex items-end justify-between gap-4 animate-enter">
       <div>
         <p className="text-sm font-semibold uppercase tracking-widest text-[#D4AF37]">
           Learn from experts
@@ -44,14 +45,14 @@ function Home() {
       {courses.slice(0, 3).map((course) => (
         <article
           key={course.id}
-          className="overflow-hidden rounded-2xl border border-white/10 bg-[#0B1221] motion-card animate-enter"
+          className="group overflow-hidden rounded-2xl border border-white/10 bg-[#0B1221] motion-card animate-enter"
           style={{ animationDelay: `${course.id * 90}ms` }}
         >
           <div className="relative h-52 overflow-hidden">
             <img
               src={course.image}
               alt={course.title}
-              className="h-full w-full object-cover"
+              className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
             />
             <span className="absolute left-4 top-4 rounded bg-[#D4AF37] px-3 py-1 text-xs font-bold text-black">
               {course.badge}
@@ -62,7 +63,9 @@ function Home() {
             <p className="text-xs font-semibold uppercase text-[#D4AF37]">
               {course.category}
             </p>
-            <h3 className="mt-2 text-xl font-bold">{course.title}</h3>
+            <h3 className="mt-2 text-xl font-bold transition-colors duration-300 group-hover:text-[#D4AF37]">
+              {course.title}
+            </h3>
             <p className="mt-3 text-sm text-gray-400">
               {course.level} · {course.duration} · ★ {course.rating}
             </p>
@@ -73,7 +76,7 @@ function Home() {
               </span>
               <Link
                 to="/courses"
-                className="rounded-lg bg-[#D4AF37] px-4 py-2 text-sm font-bold text-black hover:bg-[#F1D36B]"
+                className="rounded-lg bg-[#D4AF37] px-4 py-2 text-sm font-bold text-black transition duration-200 hover:-translate-y-0.5 hover:bg-[#F1D36B] active:scale-95"
               >
                 View course
               </Link>

@@ -69,7 +69,7 @@ function HomeSections() {
             </Link>
           </div>
 
-          <div className="rounded-2xl border border-white/10 bg-[#0B1221] p-6 sm:p-8">
+          <div className="motion-card animate-enter animate-enter-2 rounded-2xl border border-white/10 bg-[#0B1221] p-6 sm:p-8">
             <p className="text-xs font-semibold uppercase tracking-widest text-[#D4AF37]">
               Journal prompts
             </p>
@@ -144,7 +144,7 @@ function HomeSections() {
       </section>
 
       <section className="bg-[#080B15] px-6 py-16 text-white sm:py-20">
-        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 rounded-2xl border border-[#D4AF37]/25 bg-[#0B1221] p-7 sm:p-10 md:flex-row md:items-center">
+        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 rounded-2xl border border-[#D4AF37]/25 bg-[#0B1221] p-7 sm:p-10 md:flex-row md:items-center animate-enter">
           <div>
             <p className="text-sm font-semibold uppercase tracking-widest text-[#D4AF37]">
               Have a question?

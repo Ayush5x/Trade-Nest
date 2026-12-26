@@ -42,7 +42,7 @@ function Contact() {
               required
               name="name"
               autoComplete="name"
-              className="w-full rounded-lg border border-white/15 bg-[#060B14] px-4 py-3 outline-none focus:border-[#D4AF37]"
+              className="w-full rounded-lg border border-white/15 bg-[#060B14] px-4 py-3 outline-none transition-all focus:border-[#D4AF37] focus:ring-2 focus:ring-[#D4AF37]/15"
               placeholder="Your name"
             />
           </label>
@@ -54,7 +54,7 @@ function Contact() {
               name="email"
               type="email"
               autoComplete="email"
-              className="w-full rounded-lg border border-white/15 bg-[#060B14] px-4 py-3 outline-none focus:border-[#D4AF37]"
+              className="w-full rounded-lg border border-white/15 bg-[#060B14] px-4 py-3 outline-none transition-all focus:border-[#D4AF37] focus:ring-2 focus:ring-[#D4AF37]/15"
               placeholder="you@example.com"
             />
           </label>
@@ -65,7 +65,7 @@ function Contact() {
               name="phone"
               type="tel"
               autoComplete="tel"
-              className="w-full rounded-lg border border-white/15 bg-[#060B14] px-4 py-3 outline-none focus:border-[#D4AF37]"
+              className="w-full rounded-lg border border-white/15 bg-[#060B14] px-4 py-3 outline-none transition-all focus:border-[#D4AF37] focus:ring-2 focus:ring-[#D4AF37]/15"
               placeholder="Your phone number"
             />
           </label>
@@ -76,14 +76,14 @@ function Contact() {
               required
               name="message"
               rows="5"
-              className="w-full resize-y rounded-lg border border-white/15 bg-[#060B14] px-4 py-3 outline-none focus:border-[#D4AF37]"
+              className="w-full resize-y rounded-lg border border-white/15 bg-[#060B14] px-4 py-3 outline-none transition-all focus:border-[#D4AF37] focus:ring-2 focus:ring-[#D4AF37]/15"
               placeholder="How can we help?"
             />
           </label>
 
           <button
             type="submit"
-            className="w-full rounded-lg bg-[#D4AF37] px-5 py-3 font-bold text-[#060B14] transition hover:bg-[#F1D36B]"
+            className="w-full rounded-lg bg-[#D4AF37] px-5 py-3 font-bold text-[#060B14] transition duration-200 hover:-translate-y-0.5 hover:bg-[#F1D36B] active:scale-[0.98]"
           >
             Send message
           </button>
