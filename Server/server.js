@@ -1,21 +1,23 @@
-const dns = require('node:dns');
-dns.setServers(['8.8.8.8', '1.1.1.1']);
+import dns from "node:dns";
+dns.setServers(["8.8.8.8", "1.1.1.1"]);
 
-const express = require("express");
-const cors = require("cors");
-const mongoose = require('mongoose');
-require("dotenv").config();
-const connectDB = require("./src/db/db.js");
-const profileRoutes = require("./src/routes/profileRoutes");
+import express from "express";
+import cors from "cors";
+import cookieParser from "cookie-parser";
+import "dotenv/config";
+
+import { connectDB } from "./src/db/db.js";
+import profileRoutes from "./src/routes/profileRoutes.js";
 
 const app = express();
 
 // Middleware
-app.use(cors());
+app.use(cors({
+  origin: "http://localhost:5173",
+  credentials: true
+}));
 app.use(express.json());
-
-// Connect Database
-connectDB();
+app.use(cookieParser());
 
 // Routes
 app.use("/api/profile", profileRoutes);
@@ -44,12 +46,19 @@ app.post("/api/test", (req, res) => {
   res.status(201).json({
     success: true,
     message: "Data received successfully",
-    name: name
+    name
   });
 });
 
 const PORT = process.env.PORT || 5000;
 
-app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
-});
+connectDB()
+  .then(() => {
+    app.listen(PORT, () => {
+      console.log(`Server running on port ${PORT}`);
+    });
+  })
+  .catch((err) => {
+    console.error("Failed to connect to MongoDB:", err);
+    process.exit(1);
+  });
