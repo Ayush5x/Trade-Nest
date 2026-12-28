@@ -1,134 +1,59 @@
-import mongoose from "mongoose";
 import { env } from "../config/env.js";
-import { razorpay, razorpayReady, signatureMatches } from "../config/razorpay.js";
-import { Course, publicCourse } from "../models/Course.js";
-import { Order } from "../models/Order.js";
+import { razorpay, validSignature } from "../lib/razorpay.js";
+import { Course } from "../models/Course.js";
+import { Payment } from "../models/Payment.js";
 
-// Safe to call twice (browser and webhook): only the first call changes the order
-const markPaid = (razorpayOrderId, razorpayPaymentId) =>
-  Order.updateOne(
-    { razorpayOrderId, status: "created" },
-    { $set: { status: "paid", razorpayPaymentId, paidAt: new Date() } }
+// A refunded payment can never go back to paid
+const markPaid = (orderId, paymentId, extra = {}) =>
+  Payment.findOneAndUpdate(
+    { orderId, status: { $in: ["created", "failed", "paid"] }, ...extra },
+    { status: "paid", paymentId },
+    { returnDocument: "after" }
   );
 
-function gatewayError(res, err) {
-  console.error(err.message);
-  res.status(502).json({ message: "Payment service error, please try again" });
-}
-
 export async function createOrder(req, res) {
-  if (!razorpayReady) return res.status(503).json({ message: "Payments are not set up yet" });
-
-  const { courseId } = req.body ?? {};
-  const course =
-    typeof courseId === "string" && mongoose.isValidObjectId(courseId)
-      ? await Course.findOne({ _id: courseId, isDeleted: false })
-      : null;
+  if (!razorpay) return res.status(503).json({ message: "Payments are not configured yet" });
+  const course = await Course.findOne({ _id: String(req.body?.courseId), active: true });
   if (!course) return res.status(404).json({ message: "Course not found" });
+  if (await Payment.exists({ user: req.user.id, course: course.id, status: "paid" }))
+    return res.status(409).json({ message: "You already own this course" });
 
-  const owner = { user: req.user._id, course: course._id };
-  const alreadyBought = () => res.status(409).json({ message: "You already have this course" });
-  if (await Order.findOne({ ...owner, status: "paid" })) return alreadyBought();
-
-  // The price always comes from the database, never from the request
-  const amount = Math.round(course.price * 100);
-  let order = await Order.findOne({ ...owner, status: "created" }).sort({ createdAt: -1 });
-
-  try {
-    if (order) {
-      // An earlier attempt may have been paid just before the browser closed
-      const remote = await razorpay.fetchOrder(order.razorpayOrderId);
-      if (remote.status === "paid") {
-        const { items } = await razorpay.fetchOrderPayments(order.razorpayOrderId);
-        await markPaid(order.razorpayOrderId, items.find((p) => p.status === "captured")?.id);
-        return alreadyBought();
-      }
-    }
-    if (!order || order.amount !== amount) {
-      const remote = await razorpay.createOrder({
-        amount,
-        currency: "INR",
-        receipt: new mongoose.Types.ObjectId().toString(),
-      });
-      order = await Order.create({ ...owner, amount, razorpayOrderId: remote.id });
-    }
-  } catch (err) {
-    return gatewayError(res, err);
-  }
-
-  res.status(201).json({
-    keyId: env.razorpayKeyId,
-    orderId: order.razorpayOrderId,
-    amount: order.amount,
-    currency: order.currency,
-    course: publicCourse(course),
+  // Price always comes from the database, never from the browser
+  const order = await razorpay.orders.create({ amount: Math.round(course.price * 100), currency: "INR" });
+  await Payment.create({
+    user: req.user.id, course: course.id, courseTitle: course.title,
+    amount: course.price, orderId: order.id,
   });
+  res.json({ keyId: env.razorpayKeyId, orderId: order.id, amount: order.amount, title: course.title });
 }
 
 export async function verifyPayment(req, res) {
-  if (!razorpayReady) return res.status(503).json({ message: "Payments are not set up yet" });
-
-  const {
-    razorpay_order_id: orderId,
-    razorpay_payment_id: paymentId,
-    razorpay_signature: signature,
-  } = req.body ?? {};
-  if (typeof orderId !== "string" || typeof paymentId !== "string") {
-    return res.status(400).json({ message: "Payment details are missing" });
-  }
-
-  const order = await Order.findOne({ razorpayOrderId: orderId, user: req.user._id });
-  if (!order) return res.status(404).json({ message: "Order not found" });
-
-  if (!signatureMatches(`${orderId}|${paymentId}`, signature, env.razorpayKeySecret)) {
+  const { razorpay_order_id: orderId, razorpay_payment_id: paymentId, razorpay_signature: signature } = req.body ?? {};
+  if (!validSignature(`${orderId}|${paymentId}`, signature, env.razorpayKeySecret))
     return res.status(400).json({ message: "Payment verification failed" });
-  }
-
-  if (order.status !== "paid") {
-    let payment;
-    try {
-      payment = await razorpay.fetchPayment(paymentId);
-      if (payment.status === "authorized") {
-        payment = await razorpay.capturePayment(paymentId, payment.amount, payment.currency);
-      }
-    } catch (err) {
-      return gatewayError(res, err);
-    }
-    if (payment.status !== "captured") {
-      return res.status(402).json({ message: "Payment is not complete" });
-    }
-    await markPaid(orderId, paymentId);
-  }
-  res.json({ message: "Payment successful", courseId: String(order.course) });
+  const payment = await markPaid(String(orderId), String(paymentId), { user: req.user.id });
+  if (!payment) return res.status(404).json({ message: "Order not found" });
+  res.json({ message: "Payment successful" });
 }
 
-// Razorpay calls this itself, so a purchase is saved even if the browser closes
 export async function webhook(req, res) {
-  if (!env.razorpayWebhookSecret) return res.status(503).json({ message: "Webhook not set up" });
-  const signature = req.get("x-razorpay-signature");
-  if (
-    !Buffer.isBuffer(req.body) ||
-    !signatureMatches(req.body, signature, env.razorpayWebhookSecret)
-  ) {
-    return res.status(400).json({ message: "Invalid signature" });
-  }
-
-  const event = JSON.parse(req.body.toString("utf8"));
-  if (event.event === "order.paid") {
-    await markPaid(event.payload.order.entity.id, event.payload.payment.entity.id);
-  }
-  res.json({ received: true });
+  if (!validSignature(req.body, req.headers["x-razorpay-signature"], env.razorpayWebhookSecret))
+    return res.status(400).json({ message: "Bad signature" });
+  const { event, payload } = JSON.parse(req.body);
+  const p = payload?.payment?.entity;
+  if (p && (event === "payment.captured" || event === "order.paid")) await markPaid(p.order_id, p.id);
+  if (p && event === "payment.failed")
+    await Payment.updateOne({ orderId: p.order_id, status: "created" }, { status: "failed" });
+  if (p && event === "refund.processed" && p.amount_refunded >= p.amount)
+    await Payment.updateOne({ orderId: p.order_id }, { status: "refunded" });
+  res.json({ ok: true });
 }
 
-export async function myCourses(req, res) {
-  const orders = await Order.find({ user: req.user._id, status: "paid" })
-    .sort({ paidAt: -1 })
-    .populate("course");
-  res.json({
-    courses: orders.map((order) => ({
-      ...publicCourse(order.course),
-      amountPaid: order.amount / 100,
-      purchasedAt: order.paidAt,
-    })),
-  });
+export async function myPayments(req, res) {
+  const payments = await Payment.find({ user: req.user.id })
+    .sort("-createdAt")
+    .populate({ path: "course", select: "+contentUrl" })
+    .lean();
+  for (const p of payments) if (p.status !== "paid" && p.course) delete p.course.contentUrl;
+  res.json({ payments });
 }

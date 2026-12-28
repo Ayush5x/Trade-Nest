@@ -8,7 +8,7 @@
     "dev": "node --watch src/index.js",
     "start": "node src/index.js",
     "create-user": "node src/scripts/createUser.js",
-    "make-admin": "node src/scripts/makeAdmin.js"
+    "seed": "node src/scripts/seed.js"
   },
   "dependencies": {
     "bcrypt": "^6.0.0",
@@ -16,9 +16,9 @@
     "cors": "^2.8.6",
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
     "jsonwebtoken": "^9.0.3",
     "mongoose": "^9.13.6",
-    "multer": "^2.5.0",
-    "ngrok": "^5.0.0-beta.2"
+    "razorpay": "^2.9.9"
   }
 }
