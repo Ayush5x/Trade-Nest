@@ -11,8 +11,15 @@ export async function requireAuth(req, res, next) {
   }
 
   const user = await User.findById(payload.sub);
-  if (!user) return res.status(401).json({ message: "Not logged in" });
+  if (!user || user.isActive === false) return res.status(401).json({ message: "Not logged in" });
 
   req.user = user;
+  next();
+}
+
+export function requireAdmin(req, res, next) {
+  if (req.user?.role !== "admin") {
+    return res.status(403).json({ message: "Admin access required" });
+  }
   next();
 }

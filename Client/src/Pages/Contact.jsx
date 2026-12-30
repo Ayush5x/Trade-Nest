@@ -1,16 +1,30 @@
-const CONTACT_EMAIL = "YOUR_EMAIL@example.com";
+import { useState } from "react";
+import { apiRequest } from "../lib/api";
 
 function Contact() {
-  function handleSubmit(event) {
+  const [message, setMessage] = useState("");
+
+  async function handleSubmit(event) {
     event.preventDefault();
-
-    const formData = new FormData(event.currentTarget);
-    const subject = encodeURIComponent(`Contact request from ${formData.get("name")}`);
-    const body = encodeURIComponent(
-      `Name: ${formData.get("name")}\nEmail: ${formData.get("email")}\nPhone: ${formData.get("phone")}\n\nMessage:\n${formData.get("message")}`
-    );
-
-    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+    const form = event.currentTarget;
+    const formData = new FormData(form);
+    setMessage("Sending your message...");
+    try {
+      const result = await apiRequest("/inquiries", {
+        method: "POST",
+        body: {
+          name: formData.get("name"),
+          email: formData.get("email"),
+          phone: formData.get("phone"),
+          message: formData.get("message"),
+          type: "contact",
+        },
+      });
+      setMessage(result.message || "Message sent.");
+      form.reset();
+    } catch (error) {
+      setMessage(error.message);
+    }
   }
 
   return (
@@ -28,7 +42,7 @@ function Contact() {
 
           <div className="mt-8 rounded-2xl border border-white/10 bg-[#0B1221] p-6">
             <h2 className="text-lg font-semibold text-[#D4AF37]">Email</h2>
-            <p className="mt-2 text-gray-300">Replace the email in this page with your business email.</p>
+            <p className="mt-2 text-gray-300">Use the form to send your message to the Trade Nest team.</p>
           </div>
         </section>
 
@@ -87,10 +101,7 @@ function Contact() {
           >
             Send message
           </button>
-          <p className="text-xs leading-5 text-gray-500">
-            Submitting opens your email app with the message prepared. Replace
-            the placeholder email in this file first.
-          </p>
+          <p className="min-h-5 text-sm text-gray-400" role="status" aria-live="polite">{message}</p>
         </form>
       </div>
     </main>

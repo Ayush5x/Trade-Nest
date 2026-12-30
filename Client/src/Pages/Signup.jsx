@@ -1,11 +1,13 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { apiRequest } from "../lib/api";
 
 function Signup() {
   const [showPassword, setShowPassword] = useState(false);
   const [message, setMessage] = useState("");
+  const navigate = useNavigate();
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault();
     const formData = new FormData(event.currentTarget);
 
@@ -14,7 +16,20 @@ function Signup() {
       return;
     }
 
-    setMessage("Account creation is not connected yet. An authentication service is needed to sign up.");
+    setMessage("Creating account...");
+    try {
+      await apiRequest("/auth/signup", {
+        method: "POST",
+        body: {
+          name: formData.get("name"),
+          email: formData.get("email"),
+          password: formData.get("password"),
+        },
+      });
+      navigate("/login", { state: { message: "Account created. Sign in to continue." } });
+    } catch (error) {
+      setMessage(error.message);
+    }
   }
 
   return (

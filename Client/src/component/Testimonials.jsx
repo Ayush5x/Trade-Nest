@@ -1,25 +1,27 @@
-const testimonials = [
-  {
-    name: "Vishal",
-    course: "Price Action Mastery",
-    review:
-      "The Price Action Mastery course helped me understand chart patterns and structure my market analysis. The practical examples made the concepts easier to follow.",
-  },
-  {
-    name: "Rushi",
-    course: "Options Trading Pro",
-    review:
-      "Options Trading Pro explained options concepts and risk management in a clear, structured way. I found the practical examples helpful.",
-  },
-  {
-    name: "Saurabh",
-    course: "Stock Market Foundation",
-    review:
-      "Stock Market Foundation gave me a clear starting point. The lessons made basic market concepts easier to understand.",
-  },
-];
+import { useEffect, useState } from "react";
+import { apiRequest } from "../lib/api";
 
 function Testimonials() {
+  const [testimonials, setTestimonials] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    let active = true;
+    apiRequest("/testimonials")
+      .then(({ testimonials: approved }) => {
+        if (active) setTestimonials(Array.isArray(approved) ? approved : []);
+      })
+      .catch(() => {
+        if (active) setTestimonials([]);
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
   return (
     <section
       id="testimonials"
@@ -35,6 +37,11 @@ function Testimonials() {
           </h2>
         </div>
 
+        {loading ? (
+          <p className="text-center text-sm text-gray-500">Loading reviews...</p>
+        ) : testimonials.length === 0 ? (
+          <p className="text-center text-sm text-gray-500">Student reviews will appear here after approval.</p>
+        ) : (
         <div className="grid gap-6 md:grid-cols-3">
           {testimonials.map((item, index) => (
             <article
@@ -55,6 +62,7 @@ function Testimonials() {
             </article>
           ))}
         </div>
+        )}
       </div>
     </section>
   );

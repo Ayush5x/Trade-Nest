@@ -13,7 +13,33 @@ const cookieOptions = {
 // Compared when the email is unknown, so both failures take similar time
 const DUMMY_HASH = bcrypt.hashSync("dummy-password", 12);
 
-const publicUser = (user) => ({ id: user.id, name: user.name, email: user.email });
+const publicUser = (user) => ({ id: user.id, name: user.name, email: user.email, role: user.role });
+
+export async function signup(req, res) {
+  const { name, email, password } = req.body ?? {};
+  if (typeof name !== "string" || !name.trim() || name.trim().length > 100) {
+    return res.status(400).json({ message: "A valid name is required" });
+  }
+  if (typeof email !== "string" || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+    return res.status(400).json({ message: "A valid email is required" });
+  }
+  if (typeof password !== "string" || password.length < 8 || Buffer.byteLength(password) > 72) {
+    return res.status(400).json({ message: "Password must be at least 8 characters and at most 72 bytes" });
+  }
+
+  try {
+    const user = await User.create({
+      name: name.trim(),
+      email: email.trim().toLowerCase(),
+      passwordHash: await bcrypt.hash(password, 12),
+      role: "student",
+    });
+    res.status(201).json({ user: publicUser(user) });
+  } catch (err) {
+    if (err.code === 11000) return res.status(409).json({ message: "An account with this email already exists" });
+    throw err;
+  }
+}
 
 export async function login(req, res) {
   const { email, password } = req.body ?? {};

@@ -1,13 +1,26 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { apiRequest } from "../lib/api";
 
 function Login() {
   const [showPassword, setShowPassword] = useState(false);
-  const [message, setMessage] = useState("");
+  const location = useLocation();
+  const [message, setMessage] = useState(location.state?.message || "");
+  const navigate = useNavigate();
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault();
-    setMessage("Login is not connected yet. An authentication service is needed to sign in.");
+    setMessage("Signing in...");
+    const formData = new FormData(event.currentTarget);
+    try {
+      const { user } = await apiRequest("/auth/login", {
+        method: "POST",
+        body: { email: formData.get("email"), password: formData.get("password") },
+      });
+      navigate(user.role === "admin" ? "/admin" : "/");
+    } catch (error) {
+      setMessage(error.message);
+    }
   }
 
   return (

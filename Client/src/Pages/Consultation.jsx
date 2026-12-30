@@ -1,23 +1,32 @@
 
-const CONSULTATION_EMAIL = "YOUR_EMAIL@example.com";
+import { useState } from "react";
+import { apiRequest } from "../lib/api";
 
 function Consultation() {
-  function handleSubmit(event) {
+  const [message, setMessage] = useState("");
+
+  async function handleSubmit(event) {
     event.preventDefault();
-
-    const formData = new FormData(event.currentTarget);
-    const name = formData.get("name");
-    const email = formData.get("email");
-    const phone = formData.get("phone");
-    const course = formData.get("course");
-
-    const subject = encodeURIComponent("Free Consultation Request");
-    const body = encodeURIComponent(
-      `Name: ${name}\nEmail: ${email}\nPhone: ${phone}\nCourse: ${course}`
-    );
-
-    window.location.href =
-      `mailto:${CONSULTATION_EMAIL}?subject=${subject}&body=${body}`;
+    const form = event.currentTarget;
+    const formData = new FormData(form);
+    setMessage("Sending your request...");
+    try {
+      const result = await apiRequest("/inquiries", {
+        method: "POST",
+        body: {
+          name: formData.get("name"),
+          email: formData.get("email"),
+          phone: formData.get("phone"),
+          course: formData.get("course"),
+          message: "Free consultation request",
+          type: "consultation",
+        },
+      });
+      setMessage(result.message || "Consultation request sent.");
+      form.reset();
+    } catch (error) {
+      setMessage(error.message);
+    }
   }
 
   return (
@@ -35,6 +44,7 @@ function Consultation() {
           onSubmit={handleSubmit}
           className="mt-8 space-y-5 rounded-2xl border border-white/10 bg-[#0B1221] p-6 sm:p-8 animate-enter animate-enter-2"
         >
+          <p className="min-h-5 text-sm text-gray-400" role="status" aria-live="polite">{message}</p>
           <label className="block">
             <span className="mb-2 block text-sm">Your name</span>
             <input

@@ -1,6 +1,6 @@
 import { BrowserRouter, Routes, Route, Link  } from 'react-router-dom';
 import Courses from './Pages/Courses';
-import { courses } from './data/courses';
+import { useCourses } from './hooks/useCourses';
 import MarketTicker from './component/MarketTicker'
 import Navbar from './component/Navbar'
 import Hero from './component/Hero'
@@ -13,10 +13,12 @@ import Journal from './Pages/Journal';
 import Login from './Pages/Login';
 import Tools from './Pages/Tools';
 import Signup from './Pages/Signup';
+import Admin from './Pages/Admin';
 
 import Research from './Pages/Research'
 
 function Home() {
+  const courses = useCourses();
   return (
     <main className="min-h-screen bg-[#080B15]">
       <Hero />
@@ -44,7 +46,7 @@ function Home() {
     <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {courses.slice(0, 3).map((course) => (
         <article
-          key={course.id}
+          key={course._id || course.id}
           className="group overflow-hidden rounded-2xl border border-white/10 bg-[#0B1221] motion-card animate-enter"
           style={{ animationDelay: `${course.id * 90}ms` }}
         >
@@ -107,6 +109,7 @@ function App() {
         <Route path="/journal" element={<Journal />} />
         <Route path="/login" element={<Login />} />
         <Route path="/signup" element={<Signup />} />
+        <Route path="/admin" element={<Admin />} />
         <Route path="/tools" element={<Tools />} />
         <Route path="/consultation" element={<Consultation />} />
         <Route path="/contact" element={<Contact />} />

@@ -1,6 +1,7 @@
-﻿import { courses } from "../data/courses";
+﻿import { useCourses } from "../hooks/useCourses";
 
 function Courses() {
+  const courses = useCourses();
   return (
     <section className="min-h-screen bg-[#060B14] text-white px-6 py-20">
 
@@ -72,7 +73,7 @@ function Courses() {
 
           {courses.map((course) => (
             <div
-              key={course.id}
+              key={course._id || course.id}
               className="group bg-[#0B1221] border border-white/10 rounded-2xl overflow-hidden hover:border-[#D4AF37]/60 hover:-translate-y-2 transition duration-500 motion-card animate-enter"
               style={{ animationDelay: `${course.id * 80}ms` }}
             >
